@@ -1,0 +1,5 @@
+{
+  "subscription_id": "<SUB-ID>",
+  "resource_group": "<RG-NAME>",
+  "workspace_name": "<AML-WS-NAME>"
+}

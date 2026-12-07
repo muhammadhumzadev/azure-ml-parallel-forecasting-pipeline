@@ -1,0 +1,47 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: fleet-cost-parallel-forecast
+experiment_name: fleet-cost-forecast
+
+inputs:
+  fleet_data:
+    type: mltable
+    path: ../data/demo
+
+outputs:
+  forecasts:
+    type: uri_file
+    mode: rw_mount
+
+settings:
+  default_compute: azureml:cpu-cluster
+
+jobs:
+  forecast_by_fleet:
+    type: parallel
+    inputs:
+      fleet_files:
+        type: mltable
+        path: ${{parent.inputs.fleet_data}}
+        mode: eval_mount
+    outputs:
+      forecast_rows: ${{parent.outputs.forecasts}}
+
+    input_data: ${{inputs.fleet_files}}
+    mini_batch_size: "1"
+    resources:
+      instance_count: 2
+    max_concurrency_per_instance: 1
+    mini_batch_error_threshold: 0
+    retry_settings:
+      max_retries: 1
+      timeout: 120
+
+    task:
+      type: run_function
+      code: ../worker
+      entry_script: entry.py
+      environment:
+        image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04
+        conda_file: ./environment.yml
+      append_row_to: ${{outputs.forecast_rows}}
