@@ -17,7 +17,7 @@ flowchart LR
     E --> F[Forecasts, metrics, and plots]
 ```
 
-The original case study covered **303 models**. With **64 nodes**, **one worker process per node**, and **one file per mini-batch**, up to 64 training tasks could run at once. The original walkthrough reports wall-clock time falling from **over 24 hours to about 2 hours**. That figure describes the original workload. [Original model walkthrough](notebooks/EXPLAINATION.md)
+The original case study covered **303 models**. With **64 nodes**, **one worker process per node**, and **one file per mini-batch**, up to 64 training tasks could run at once. The original walkthrough reports wall-clock time falling from **over 48 hours to about 2 hours**. That figure describes the original workload. [Original model walkthrough](notebooks/EXPLAINATION.md)
 
 ## Original scripts and notebooks
 

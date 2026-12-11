@@ -5,7 +5,7 @@ This repository contains the **parallel Azure Machine Learning pipeline** for Co
 - **Parallel_Processing_Cost_Estimation-Monthly.ipynb** → Builds & submits a **ParallelRunStep** that distributes **303 model training tasks** across **64 nodes**, with up to 64 tasks running at once.
 - (Optional) **Post Processing.ipynb** → Consolidates per-combo results into final reports.
 
-The pipeline uses **Azure ML Pipelines**, **Azure Blob Storage**, and **ParallelRunStep** to shrink wall-clock time from **>24 hours** to **~2 hours**.
+The pipeline uses **Azure ML Pipelines**, **Azure Blob Storage**, and **ParallelRunStep** to shrink wall-clock time from **>48 hours** to **~2 hours**.
 
 ---
 
